@@ -1,0 +1,39 @@
+'''Crie um programa em Python que exiba uma janela com:
+1.	Um rótulo solicitando o nome do usuário
+2.	Um campo de texto para digitar o nome
+3.	Um botão chamado "Exibir mensagem"
+4.	Ao clicar no botão, deve aparecer uma mensagem de boas-vindas com o nome digitado
+5. Acrescentar telefone email'''
+
+#janela
+
+import tkinter as tk
+cadastro = tk.Tk()
+cadastro.geometry("300x150")
+cadastro.title ("Bem vindo")
+cadastro.config(bg = 'sky blue')
+#grid
+cadastro.grid_columnconfigure(0, weight=1)
+cadastro.grid_columnconfigure(3, weight=1)
+
+#componente
+
+texto = tk.Label(cadastro, text = ("Insira o nome:"), font = ("Times New Roman", 15), bg = 'white')
+texto.grid(row=0, column=0, padx = 30, pady = 10, sticky= 'w')
+campo = tk.Entry(cadastro)
+campo.grid(row = 0, column= 1, sticky= 'w')
+
+#botão
+
+def Clique():
+    nome = campo.get()
+    print(f"Seja bem vindo {nome}")
+    mensagem.config( text = (f"Seja bem vindo, {nome} ") )
+
+botão = tk.Button(cadastro, text = ("Exibir mensagem"), command=Clique)
+botão.grid(row = 2, column=0, padx = 15 , sticky= 'n', columnspan= 2)
+
+mensagem = tk.Label(cadastro, text = (""), font = ('Times New Roman', 10), bg = 'sky blue')
+mensagem.grid(row= 3, column= 0, padx= 10, sticky= 'w')
+
+cadastro.mainloop()
