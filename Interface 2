@@ -1,0 +1,55 @@
+'''Crie um programa em Python que exiba uma janela com:
+1.	Um rótulo solicitando o nome do usuário
+2.	Um campo de texto para digitar o nome
+3.	Um botão chamado "Exibir mensagem"
+4.	Ao clicar no botão, deve aparecer uma mensagem de boas-vindas com o nome digitado
+5. Acrescentar telefone email'''
+
+import tkinter as tk
+#Janela
+janela = tk.Tk()
+janela.title('Email e telefone')
+janela.geometry( '700x450')
+janela.config(bg = 'sky blue')
+
+#label
+texto = tk.Label (janela, text= 'Preencha os campos', font = ('Arial',22), bg = 'sky blue')
+texto.grid(row=0, column= 0, sticky='n')
+
+label_nome = tk.Label(janela, text = "Digite o seu nome:", font = ("times new roman",15), bg = 'sky blue' )
+label_nome.grid(row = 1, column= 0, sticky= 'w')
+
+label_email = tk.Label(janela, text = 'Digite o email:', font = ("times new roman",15), bg = 'sky blue' )
+label_email.grid(row=2, column= 0, sticky= 'w')
+
+
+label_telefone = tk.Label(janela, text= "Digite o telefone: ", font = ("times new roman",15), bg = 'sky blue' )
+label_telefone.grid(row=3, column=0, sticky= 'w' )
+
+#Label do botão
+label_botão = tk.Label(janela, text= '', bg = 'sky blue')
+label_botão.grid(row=5, column=0, columnspan= 2, sticky= 'n')
+
+#Entry
+Entry_nome = tk.Entry(janela)
+Entry_nome.grid(row = 1, column=1)
+
+Entry_email = tk.Entry(janela)
+Entry_email.grid(row = 2, column=1)
+
+Entry_telefone = tk.Entry(janela)
+Entry_telefone.grid(row= 3, column=1)
+
+#Função botão
+def Clique():
+    nome = Entry_nome.get()
+    email = Entry_email.get()
+    telefone = Entry_telefone.get()
+    label_botão.config( text= f"Informações: \nNome: {nome} \nEmail: {email} \nTelefone: {telefone}",font= ("times new roman", 15))
+    
+botão = tk.Button (janela, text = 'Mostrar', command=Clique)
+botão.grid(row =4, column=0, columnspan=2)
+
+
+
+janela.mainloop()
